@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Countdown</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff0f5, #ffe4ec, #f8cdda);
+  padding: 20px;
+}
+
+/* Card container */
+.card {
+  background: rgba(255,255,255,0.9);
+  width: 100%;
+  max-width: 650px;
+  padding: 50px 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+/* Title */
+.title {
+  font-size: clamp(20px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7a1e3a;
+  margin-bottom: 15px;
+}
+
+/* Names */
+.names {
+  font-size: clamp(26px, 6vw, 48px);
+  font-weight: 800;
+  color: #c2185b;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* Date */
+.date {
+  font-size: clamp(12px, 3vw, 16px);
+  color: #777;
+  margin-bottom: 30px;
+}
+
+/* Countdown Hours */
+.hours {
+  font-size: clamp(50px, 12vw, 100px);
+  font-weight: 800;
+  color: #e84393;
+  margin-bottom: 10px;
+  animation: pulse 1.5s infinite alternate;
+}
+
+.label {
+  font-size: clamp(12px, 3vw, 18px);
+  color: #444;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="title">Wedding Countdown</div>
+  <div class="names">
+    Ghulam Aly<br>&<br>Nuhaa Rahiltul Shahziah M
+  </div>
+  <div class="date">28 Maret 2026 · 08.00 WIB</div>
+
+  <div class="hours" id="countdown">--</div>
+  <div class="label">jam lagi menuju hari bahagia</div>
+</div>
+
+<script>
+
+const targetDate = new Date("2026-03-28T08:00:00+07:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML = "0";
+    document.querySelector(".label").innerHTML = "Hari Bahagia Telah Tiba 🤍";
+    return;
+  }
+
+  const totalHours = Math.floor(distance / (1000 * 60 * 60));
+  document.getElementById("countdown").innerHTML = totalHours;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
